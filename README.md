@@ -1,105 +1,84 @@
-<div align="center">
-  <h1>Levis Kitonge</h1>
-  <h3>AI and ML Engineer (Graduate level)</h3>
-  <p>
-    Nairobi, Kenya • 
-    <a href="https://www.linkedin.com/in/levis-kitonge/">LinkedIn Profile</a> • 
-    <a href="mailto:leviskitonge@gmail.com">Contact Me</a>
-  </p>
-</div>
+Levis Kitonge
+GeoAI Engineer · MSc Engineering Artificial Intelligence, Carnegie Mellon University Africa
 
----
+Kigali, Rwanda / Nairobi, Kenya • LinkedIn • GitHub • Email
 
-##  About Me
-I am a geospatial engineer specializing in the intersection of machine learning and climate intelligence. My work focuses on building scalable AI models to solve real-world sustainability challenges. With expertise in processing large-scale satellite imagery, I develop end-to-end ML workflows using **Scikit-learn**, **TensorFlow**, and **Google Earth Engine**.
+About Me
 
----
+I am a GeoAI engineer and researcher who turns satellite imagery into evidence for conservation, climate adaptation and urban planning. I hold a BSc in Geospatial Engineering from the University of Nairobi and am pursuing an MSc in Engineering Artificial Intelligence at Carnegie Mellon University Africa.
 
-## 📂 Featured Projects
+I build end-to-end workflows: extracting and cloud-masking imagery in Google Earth Engine, training and validating models with scikit-learn, and deploying results as APIs and interactive maps with FastAPI, Streamlit and QGIS.
 
-### **1. [AI-Powered Urban Heat Island (UHI) Model](https://github.com/Levice085/Year5project)**
-*A machine learning pipeline designed for environmental modeling and temperature prediction.*
+Featured Projects
+1. Eastern Mau Forest Tree-Cover Loss Detection (2025)
 
-* **Objective:** To predict temperature variations and identify urban heat patterns by analyzing 10 years of Landsat satellite data.
-* **Methodology:**
-    * Engineered a fully automated ML pipeline using **Python** and **Google Earth Engine (GEE)**.
-    * Deployed a **Random Forest model** optimized for robust temperature prediction across temporal datasets.
-    * Automated preprocessing and feature engineering to efficiently handle large-scale geospatial data.
-* **Impact:**
-    * Delivered actionable spatial insights and interactive dashboards for climate analysis.
-    * Validated model precision using rigorous RMSE testing, cross-validation, and feature importance analysis.
-* **Tech Stack:** `Python` `Google Earth Engine` `Random Forest` `Scikit-learn`
+Can Sentinel-2 detect 2025 tree-cover loss in Kenya's Eastern Mau Forest, so conservation teams know where to verify first?
 
-### **2. Space-borne AI Optimization (STAR.VISION)**
-*Optimizing satellite imagery classification through automated workflows.*
+Data: 5,000 ground cells with Sentinel-2 change features (NDVI, NDMI, NIR and SWIR2 change, Dec 2024 vs Dec 2025), Cloud Score+ masking, a Dynamic World tree mask and Hansen reference loss labels.
+Modelling: Compared Decision Stump, RBF SVM, Random Forest and Logistic Regression using three-fold geographic cross-validation, so that results are tested on areas the model has not seen.
+Results: F1 of 0.68 and ROC-AUC of 0.82 on a spatially held-out test set (2,042 cells). Limitations such as class imbalance and missed loss cells are documented openly.
+Deployment: A FastAPI prediction service with input validation, an interactive Streamlit map, automated tests (pytest) and a reproducible uv environment.
+Tech Stack: Python Google Earth Engine Sentinel-2 scikit-learn FastAPI Streamlit pytest
+2. Mombasa Land Cover Classification (2026)
 
-* **Objective:** To accelerate the efficiency of image classification processes for space-borne data.
-* **Methodology:**
-    * Streamlined data labeling, cleaning, and preprocessing for high-volume satellite imagery.
-    * Implemented advanced classification models using Python to automate manual tasks.
-    * Authored comprehensive model documentation and technical evaluation reports.
-* **Impact:**
-    * 🚀 **Achieved a 40% increase in workflow efficiency**, significantly reducing processing time.
-* **Tech Stack:** `Python` `Automated Workflows` `Classification Models`
+Automated land-cover mapping of Urban, Water and Vegetation zones from Sentinel-2.
 
-### **3. R Spatial Programming Initiative**
-*Academic leadership focused on spatial statistics and raster processing.*
+Built an automated pipeline with the Google Earth Engine Python API to source, cloud-mask and extract multispectral Sentinel-2 imagery, processing 200MB+ of raster data into Pandas DataFrames.
+Trained a Random Forest classifier (scikit-learn) on balanced spectral features, reaching 89% overall accuracy.
+Deployed the classified map as an interactive open-source web app using QGIS, OpenLayers and GitHub Pages.
+Tech Stack: Python Google Earth Engine Pandas scikit-learn QGIS OpenLayers
+3. AI-Driven Urban Heat Island Mapping
 
-* **Role:** University Spatial Hub Tutor
-* **Activities:**
-    * Designed and delivered curriculum on **R programming** for spatial statistics.
-    * Mentored students in advanced raster processing techniques and geospatial visualization.
+Final-year research project: ten years of urban heat and vegetation change, 2014–2024.
 
----
+Mapped land surface temperature (LST), NDVI and NDBI dynamics from Landsat imagery with ML models in Google Earth Engine and Python.
+Built interactive dashboards that show heat-risk zones, to guide urban greening strategies.
+🎤 Presented at the Institution of Surveyors of Kenya (ISK) Annual Conference (2025) and the ICPAC Greater Horn of Africa Climate Outlook Forum (GHACOF).
+Tech Stack: Python Google Earth Engine Landsat Random Forest Dashboards
+4. Spaceborne AI: Near Real-Time Land-Use Monitoring (STAR VISION)
 
-##  Technical Skills
+Team lead in the STAR VISION Spaceborne AI Competition.
 
-### Languages & Scripting
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![R](https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
+Improved land-use monitoring efficiency by 40% by deploying an AI workflow that combines satellite imagery with predictive ML models.
+Led a 5-member team to a top-3 finish, which earned one team member an international exchange opportunity in China.
+Tech Stack: Python Satellite Imagery, Classification Models Automated Workflows
+💼 Experience
+Data Science Intern | CodeAlpha (Remote)
 
-### Machine Learning & Data Science
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/scikit_learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![Pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/numpy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+2025 – 2026
 
-### Geospatial Technologies
-![Google Earth Engine](https://img.shields.io/badge/Google_Earth_Engine-4285F4?style=for-the-badge&logo=google-earth&logoColor=white)
-![QGIS](https://img.shields.io/badge/QGIS-589632?style=for-the-badge&logo=qgis&logoColor=white)
-![ArcGIS](https://img.shields.io/badge/ArcGIS-007AC2?style=for-the-badge&logo=esri&logoColor=white)
+Built 4 end-to-end machine learning models (classification and regression) on sales and pricing datasets in Python, covering EDA, feature engineering and model evaluation.
+Spatial Programming Tutor | Geospatial Department, University of Nairobi
 
-### Visualization
-![Power Bi](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+2024 – 2025
 
+Designed a hands-on curriculum and ran R workshops on spatial statistics and raster processing using real-world GIS datasets.
+🌍 Leadership
+Founder, IEEE Geoscience and Remote Sensing Society (GRSS) Student Branch Chapter, University of Nairobi. Grew the chapter to 30+ members and connected geospatial students with industry professionals through networking and hands-on skills development.
+🛠️ Technical Skills
+Languages & Tools
 
-### Visualization & BI
-![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=matplotlib&logoColor=black)
-![Seaborn](https://img.shields.io/badge/Seaborn-7db0bc?style=for-the-badge&logo=python&logoColor=white)
-![Power Bi](https://img.shields.io/badge/power_bi-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Dashboards](https://img.shields.io/badge/Dashboards-Interactive-blue?style=for-the-badge)
+Show Image Show Image Show Image Show Image
 
----
+Machine Learning & Data Science
 
-## 💼 Professional Experience
+Show Image Show Image Show Image Show Image
 
-### **AI & Geospatial Data Analyst Intern | STAR.VISION**
-*July 2024 – June 2025*
-* **Model Development:** Assisted in the design, testing, and validation of Machine Learning models for satellite data analysis.
-* **Workflow Automation:** Supported the deployment of automated workflows, increasing processing efficiency.
-* **Data Engineering:** Performed advanced data cleaning and preprocessing on large-scale satellite imagery sets.
-* **Documentation:** Authored technical documentation and research reviews to support team knowledge transfer and project scaling.
+Geospatial & Remote Sensing
 
-### **Researcher | AI UHI Mapping Project**
-*September 2024 – June 2025*
-* **Pipeline Architecture:** Engineered a full Machine Learning pipeline specifically for environmental modeling and Urban Heat Island analysis.
-* **Academic Contribution:** Presented research findings, spatial insights, and model performance metrics at academic exhibitions.
+Show Image Show Image Show Image Show Image Show Image Show Image
 
----
+Deployment & Visualisation
 
-## 📜 Certifications
-* **Data Science with Python** – *Sankyana*
-* **Introduction to AI** – *LinkedIn Learning*
-* **MLOps Concepts** – *DataCamp*
-* **MLflow** – *DataCamp*
+Show Image Show Image Show Image Show Image Show Image Show Image
+
+🎓 Education
+MSc Engineering Artificial Intelligence, Carnegie Mellon University Africa, Kigali (2026 – 2028)
+BSc Geospatial Engineering, University of Nairobi (2020 – 2025)
+📜 Certifications
+Spatial Data Science, Esri
+Data Science with Python, Sankhyana Consultancy Services
+R for Data Science, Super Data Science Team
+Geospatial Data Science using R, Udemy
+Introduction to AI, LinkedIn Learning
+MLOps Concepts and MLflow, DataCamp
