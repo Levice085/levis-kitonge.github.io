@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levis Kitonge | GeoAI Engineer</title>
+<meta name="description" content="Levis Kitonge, GeoAI engineer. Satellite imagery, machine learning and GIS for conservation, climate adaptation and cities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#E9EEE8;        /* lichen grey */
+    --ink:#16302B;       /* spruce */
+    --muted:#4F6660;
+    --forest:#2E6B3B;
+    --water:#2B6A8C;
+    --loss:#C2367C;      /* change-detection magenta */
+    --rule:#C5D0C8;
+    --panel:#F5F8F4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:1.0625rem;line-height:1.55;font-stretch:100%}
+  a{color:var(--water);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--loss);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px;flex-wrap:wrap}
+  nav .mark{font-weight:800;font-stretch:125%;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;flex-wrap:wrap}
+  nav ul a{color:var(--ink);text-decoration:none;font-weight:500}
+  nav ul a:hover{text-decoration:underline}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:48px 0 72px}
+  h1{font-size:clamp(3rem,8.2vw,6.4rem);line-height:.9;font-weight:900;font-stretch:125%;letter-spacing:-.035em;margin:0 0 28px}
+  h1 span{display:block}
+  .lede{font-size:1.3rem;line-height:1.45;max-width:30ch;margin:0 0 28px;font-weight:400}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:3px}
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .btn:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+
+  .tile{background:var(--panel);border:1px solid var(--rule);padding:14px;border-radius:4px}
+  .tile canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#cfd8d0}
+  .bands{display:flex;gap:6px;margin:12px 0 10px;flex-wrap:wrap}
+  .bands button{font:inherit;font-size:.92rem;font-weight:600;padding:7px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:3px;cursor:pointer}
+  .bands button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .readout{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
+  .legend{display:flex;align-items:center;gap:8px}
+  .legend i{display:inline-block;width:64px;height:9px;border-radius:2px}
+
+  /* sections */
+  section{padding:72px 0;border-top:1px solid var(--rule)}
+  h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:850;font-stretch:118%;letter-spacing:-.025em;line-height:1;margin:0 0 40px}
+  .about{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
+  .about p{margin:0 0 16px;max-width:62ch}
+  .facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-content:start}
+  .facts dt{color:var(--muted)}
+  .facts dd{margin:0;font-weight:600}
+
+  /* projects */
+  .project{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--rule)}
+  .project:first-of-type{border-top:0;padding-top:0}
+  .swatch{height:140px;border-radius:3px;position:relative;overflow:hidden}
+  .swatch b{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:700;font-size:.95rem;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .project h3{font-size:1.65rem;font-weight:800;font-stretch:110%;letter-spacing:-.015em;margin:0 0 6px;line-height:1.15}
+  .project .q{color:var(--muted);margin:0 0 18px;max-width:64ch}
+  .spec{display:grid;grid-template-columns:110px 1fr;gap:8px 20px;margin:0 0 18px}
+  .spec dt{color:var(--muted);font-size:.95rem}
+  .spec dd{margin:0;max-width:64ch}
+  .metric{font-weight:800;font-stretch:115%;font-size:1.15em;color:var(--forest)}
+  .links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .stack span{font-size:.85rem;padding:3px 9px;border:1px solid var(--rule);border-radius:20px;color:var(--muted);background:var(--panel)}
+
+  /* timeline */
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:grid;grid-template-columns:140px 1fr;gap:32px;padding:20px 0;border-top:1px solid var(--rule)}
+  .timeline li:first-child{border-top:0}
+  .timeline time{color:var(--muted);font-variant-numeric:tabular-nums}
+  .timeline h3{margin:0 0 4px;font-size:1.15rem;font-weight:700}
+  .timeline p{margin:0;max-width:64ch}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 56px}
+  .skills h3{font-size:1.05rem;margin:0 0 6px;font-weight:700}
+  .skills p{margin:0;color:var(--muted)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .cols ul{margin:0;padding-left:18px}
+  .cols li{margin-bottom:8px}
+
+  footer{background:var(--ink);color:var(--bg);padding:72px 0 48px}
+  footer h2{color:var(--bg);margin-bottom:18px}
+  footer p{max-width:48ch;margin:0 0 28px}
+  footer .links a{color:#9FD3B0}
+  footer .links a:hover{color:#fff}
+  footer small{display:block;margin-top:48px;color:#8EA79E}
+
+  @media (max-width:860px){
+    .hero,.about,.cols{grid-template-columns:1fr;gap:36px}
+    .project{grid-template-columns:1fr;gap:18px}
+    .swatch{height:90px}
+    .skills{grid-template-columns:1fr}
+    .timeline li{grid-template-columns:1fr;gap:4px}
+    .spec{grid-template-columns:1fr;gap:2px}
+    .spec dd{margin-bottom:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="mark" href="#top">Levis Kitonge</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <h1><span>Levis</span><span>Kitonge</span></h1>
+      <p class="lede">GeoAI engineer turning satellite imagery into evidence for forests, cities and climate.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="mailto:leviskitonge@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <figure class="tile" style="margin:0">
+      <canvas id="raster" width="160" height="120" aria-label="Simulated satellite scene of a forest landscape. Use the buttons to switch between true colour, vegetation index and tree-cover loss views."></canvas>
+      <div class="bands" role="group" aria-label="Map view">
+        <button type="button" data-mode="rgb" aria-pressed="true">True colour</button>
+        <button type="button" data-mode="ndvi" aria-pressed="false">NDVI</button>
+        <button type="button" data-mode="loss" aria-pressed="false">Tree loss 2025</button>
+      </div>
+      <figcaption class="readout">
+        <span id="coord">Hover the scene to read a pixel</span>
+        <span class="legend" id="legend"></span>
+      </figcaption>
+    </figure>
+  </header>
+</div>
+
+<main>
+  <section id="about">
+    <div class="wrap about">
+      <h2>About</h2>
+      <div>
+        <p>I build end-to-end geospatial machine learning workflows. That means extracting and cloud-masking imagery in Google Earth Engine, training and validating models with scikit-learn, and deploying the results as APIs and interactive maps that people can use.</p>
+        <p>My work focuses on conservation, climate adaptation and sustainable cities in Africa. I care as much about honest evaluation as about accuracy. A model only helps if the people acting on it can trust it.</p>
+        <dl class="facts">
+          <dt>Studying</dt><dd>MSc Engineering Artificial Intelligence, Carnegie Mellon University Africa</dd>
+          <dt>Trained as</dt><dd>BSc Geospatial Engineering, University of Nairobi</dd>
+          <dt>Based in</dt><dd>Kigali, Rwanda and Nairobi, Kenya</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <div class="swatch" style="background:linear-gradient(135deg,#1f5a2e 0 55%,#C2367C 55% 62%,#2E6B3B 62%)" aria-hidden="true"><b>Eastern Mau, Kenya</b></div>
+        <div>
+          <h3>Eastern Mau Forest tree-cover loss detection</h3>
+          <p class="q">Can Sentinel-2 detect 2025 tree-cover loss in one of Kenya's key water towers, so conservation teams know where to verify first?</p>
+          <dl class="spec">
+            <dt>Data</dt><dd>5,000 ground cells with Sentinel-2 change features (NDVI, NDMI, NIR and SWIR2 change), Cloud Score+ masking and Hansen reference labels</dd>
+            <dt>Method</dt><dd>Four classifiers compared with geographic cross-validation, so the model is tested on areas it has not seen</dd>
+            <dt>Result</dt><dd><span class="metric">F1 0.68</span> and <span class="metric">ROC-AUC 0.82</span> on a spatially held-out test set of 2,042 cells</dd>
+            <dt>Shipped</dt><dd>FastAPI prediction service, Streamlit map and automated tests</dd>
+          </dl>
+          <div class="links">
+            <a href="https://eastern-maumau-forest-tree-cover-loss-prediction-ig7kknofa5n6d.streamlit.app/">Open the live map</a>
+            <a href="https://github.com/Levice085/Eastern-Maumau-Forest-Tree-Cover-Loss-Prediction">View the code</a>
+          </div>
+          <div class="stack"><span>Python</span><span>Google Earth Engine</span><span>scikit-learn</span><span>FastAPI</span><span>Streamlit</span><span>pytest</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="swatch" style="background:linear-gradient(160deg,#2B6A8C 0 38%,#9a9a8c 38% 60%,#3f7d45 60%)" aria-hidden="true"><b>Mombasa, Kenya</b></div>
+        <div>
+          <h3>Mombasa land cover classification</h3>
+          <p class="q">Automated mapping of urban, water and vegetation zones along the Kenyan coast.</p>
+          <dl class="spec">
+            <dt>Data</dt><dd>200MB+ of multispectral Sentinel-2 imagery, sourced and cloud-masked through the Earth Engine Python API</dd>
+            <dt>Method</dt><dd>Random Forest classifier trained on balanced spectral features</dd>
+            <dt>Result</dt><dd><span class="metric">89%</span> overall accuracy</dd>
+            <dt>Shipped</dt><dd>Interactive open-source web map built with QGIS and OpenLayers</dd>
+          </dl>
+          <div class="links">
+            <a href="https://levice085.github.io/mombasa_ml_classification/">Open the live map</a>
+            <a href="https://github.com/Levice085/mombasa_ml_classification">View the code</a>
+          </div>
+          <div class="stack"><span>Python</span><span>Google Earth Engine</span><span>Pandas</span><span>scikit-learn</span><span>QGIS</span><span>OpenLayers</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="swatch" style="background:linear-gradient(90deg,#2B4C9B,#E8D35A 50%,#C23B22)" aria-hidden="true"><b>Surface temperature</b></div>
+        <div>
+          <h3>AI-driven urban heat island mapping</h3>
+          <p class="q">Ten years (2014–2024) of urban heat and vegetation change, mapped to show where greening would cool cities most.</p>
+          <dl class="spec">
+            <dt>Data</dt><dd>Landsat imagery with land surface temperature, NDVI and NDBI</dd>
+            <dt>Method</dt><dd>ML models built in Google Earth Engine and Python, with interactive heat-risk dashboards</dd>
+            <dt>Presented</dt><dd>Institution of Surveyors of Kenya Annual Conference 2025 and ICPAC's Greater Horn of Africa Climate Outlook Forum</dd>
+          </dl>
+          <div class="links"><a href="https://github.com/Levice085/Year5project">View the code</a></div>
+          <div class="stack"><span>Python</span><span>Google Earth Engine</span><span>Landsat</span><span>Random Forest</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="swatch" style="background:linear-gradient(180deg,#0f2a44,#2B6A8C 70%,#7fb3c9)" aria-hidden="true"><b>STAR VISION</b></div>
+        <div>
+          <h3>Spaceborne AI: near real-time land-use monitoring</h3>
+          <p class="q">Team lead in the STAR VISION Spaceborne AI Competition.</p>
+          <dl class="spec">
+            <dt>Result</dt><dd><span class="metric">40%</span> more efficient land-use monitoring through an AI workflow combining satellite imagery and predictive models</dd>
+            <dt>Team</dt><dd>Led 5 members to a top-3 finish, earning an exchange opportunity in China for one member</dd>
+          </dl>
+          <div class="stack"><span>Python</span><span>Satellite imagery</span><span>Classification</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience and leadership</h2>
+      <ol class="timeline" reversed>
+        <li><time>2026 – 2028</time><div><h3>MSc Engineering Artificial Intelligence, Carnegie Mellon University Africa</h3><p>Graduate study in machine learning and AI engineering in Kigali.</p></div></li>
+        <li><time>2025 – 2026</time><div><h3>Data Science Intern, CodeAlpha</h3><p>Built 4 end-to-end classification and regression models on sales and pricing data, from EDA and feature engineering through to evaluation.</p></div></li>
+        <li><time>2024 – 2025</time><div><h3>Spatial Programming Tutor, University of Nairobi</h3><p>Designed a hands-on curriculum and ran R workshops on spatial statistics and raster processing.</p></div></li>
+        <li><time>University of Nairobi</time><div><h3>Founder, IEEE GRSS Student Branch Chapter</h3><p>Grew the Geoscience and Remote Sensing Society chapter to 30+ members, connecting geospatial students with industry professionals.</p></div></li>
+        <li><time>2020 – 2025</time><div><h3>BSc Geospatial Engineering, University of Nairobi</h3><p>Surveying, GIS, remote sensing and spatial analysis.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Geospatial and remote sensing</h3><p>Google Earth Engine, QGIS, ArcGIS Pro, PostGIS, GeoPandas, Rasterio, Sentinel-1/2, Landsat</p></div>
+        <div><h3>Machine learning</h3><p>scikit-learn, TensorFlow, Pandas, NumPy, geographic cross-validation, feature engineering, model evaluation</p></div>
+        <div><h3>Deployment</h3><p>FastAPI, Streamlit, OpenLayers, GitHub Pages, Git, pytest</p></div>
+        <div><h3>Languages and visualisation</h3><p>Python, R, SQL, Matplotlib, Seaborn, Power BI</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap cols">
+      <h2>Certifications</h2>
+      <ul>
+        <li>Spatial Data Science, Esri</li>
+        <li>Data Science with Python, Sankhyana Consultancy Services</li>
+        <li>R for Data Science, Super Data Science Team</li>
+        <li>Geospatial Data Science using R, Udemy</li>
+        <li>Introduction to AI, LinkedIn Learning</li>
+        <li>MLOps Concepts and MLflow, DataCamp</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p>I'm open to research internships, fellowships and roles in geospatial AI, conservation technology and climate intelligence.</p>
+    <div class="links">
+      <a href="mailto:leviskitonge@gmail.com">leviskitonge@gmail.com</a>
+      <a href="https://www.linkedin.com/in/levis-kitonge/">LinkedIn</a>
+      <a href="https://github.com/Levice085">GitHub</a>
+    </div>
+    <small>The scene at the top is a simulated landscape drawn in your browser, not real imagery.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const cv=document.getElementById('raster'), ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  // value noise
+  function hash(x,y){let h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967295;}
+  function smooth(t){return t*t*(3-2*t)}
+  function noise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+    const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);
+    const u=smooth(xf),v=smooth(yf);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+  function fbm(x,y){let s=0,a=.5,f=1;for(let i=0;i<4;i++){s+=a*noise(x*f,y*f);a*=.5;f*=2;}return s;}
+
+  // build scene
+  const ndvi=new Float32Array(W*H), cls=new Uint8Array(W*H); // 0 forest,1 farm,2 water,3 urban,4 loss
+  const lossC=[[52,40,6],[88,70,5],[66,82,4],[110,46,5]];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x, n=fbm(x/22,y/22);
+    const rv=Math.abs(y-(H*.62+Math.sin(x/14)*9+ (fbm(x/30,3)-.5)*14));
+    let c, v;
+    if(rv<2.2){c=2;v=-.25+Math.random()*.05;}
+    else if(Math.hypot(x-W*.86,y-H*.84)+(fbm(x/6,y/6)-.5)*14<17){c=3;v=.05+n*.12;}
+    else if(n-(y/H)*.38<.18){c=1;v=.25+n*.45;}
+    else {c=0;v=.6+n*.3;}
+    for(const [cx,cy,r] of lossC){const d=Math.hypot(x-cx,y-cy)+ (fbm(x/5,y/5)-.5)*5; if(c===0&&d<r){c=4;v=.18+Math.random()*.1;}}
+    ndvi[i]=v; cls[i]=c;
+  }
+  function rgbColor(c,v,x,y){const j=(hash(x,y)-.5)*18;
+    if(c===0) return [24+j+(1-v)*40,70+v*55+j,34+j];
+    if(c===1) return [150+j,140+j,92+j];
+    if(c===2) return [38,86+j*.4,120];
+    if(c===3) return [168+j,162+j,154+j];
+    return [176+j,140+j,98+j]; }
+  function ramp(v){ // NDVI brown -> yellow -> green
+    const t=Math.max(0,Math.min(1,(v+.2)/1.1));
+    const stops=[[0,[43,106,140]],[.2,[166,97,26]],[.45,[223,194,125]],[.7,[120,180,90]],[1,[26,100,50]]];
+    for(let k=1;k<stops.length;k++){if(t<=stops[k][0]){const [t0,a]=stops[k-1],[t1,b]=stops[k];const u=(t-t0)/(t1-t0);return a.map((av,m)=>av+(b[m]-av)*u);}}
+    return stops[stops.length-1][1];}
+  function pixel(mode,x,y){const i=y*W+x,c=cls[i],v=ndvi[i];
+    if(mode==='rgb') return rgbColor(c,v,x,y);
+    if(mode==='ndvi') return ramp(v);
+    if(c===4) return [194,54,124];
+    const g=rgbColor(c,v,x,y), l=(g[0]+g[1]+g[2])/3; return [l*.55+95,l*.55+100,l*.55+96]; }
+
+  let mode='rgb', img=ctx.createImageData(W,H);
+  function fill(rows){for(let y=0;y<rows;y++)for(let x=0;x<W;x++){const p=pixel(mode,x,y),k=(y*W+x)*4;img.data[k]=p[0];img.data[k+1]=p[1];img.data[k+2]=p[2];img.data[k+3]=255;}ctx.putImageData(img,0,0);}
+  const legends={
+    rgb:'<i style="background:linear-gradient(90deg,#22502a,#968c5c,#26567a,#a8a29a)"></i>Forest, farmland, river, town',
+    ndvi:'<i style="background:linear-gradient(90deg,#a6611a,#dfc27d,#78b45a,#1a6432)"></i>Low to high vegetation',
+    loss:'<i style="background:#C2367C"></i>Simulated loss patches'};
+  const legend=document.getElementById('legend');
+  function setMode(m){mode=m;fill(H);legend.innerHTML=legends[m];
+    document.querySelectorAll('.bands button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));}
+  document.querySelectorAll('.bands button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+
+  // one load moment: the scene arrives like a satellite pass, row by row
+  legend.innerHTML=legends.rgb;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){fill(H);} else {let r=0;(function step(){r=Math.min(H,r+3);fill(r);if(r<H)requestAnimationFrame(step);})();}
+
+  // pixel readout, with coordinates placed over the Eastern Mau
+  const coord=document.getElementById('coord');
+  cv.addEventListener('mousemove',e=>{const b=cv.getBoundingClientRect();
+    const x=Math.floor((e.clientX-b.left)/b.width*W), y=Math.floor((e.clientY-b.top)/b.height*H);
+    if(x<0||y<0||x>=W||y>=H) return; const i=y*W+x;
+    const lat=(-0.38-y/H*.18).toFixed(3), lon=(35.62+x/W*.26).toFixed(3);
+    const names=['Forest','Farmland','River','Town','Tree loss'];
+    coord.textContent=`${lat}°, ${lon}°  ${names[cls[i]]}  NDVI ${ndvi[i].toFixed(2)}`;});
+  cv.addEventListener('mouseleave',()=>coord.textContent='Hover the scene to read a pixel');
+})();
+</script>
+</body>
+</html>
